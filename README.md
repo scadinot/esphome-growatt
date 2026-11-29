@@ -443,6 +443,10 @@ restent hors de `growatt.yaml` et n'ont pas été exécutés.
 
 ## 21/11/2026 — neutre coupé en marche sur batterie
 
+> **Complété le 29/11/2026** : le PE des onduleurs n'était pas raccordé à la
+> terre ce jour-là. Les 110 V relevés viennent probablement de là : sortie
+> flottante faute de terre. Voir la section du 29/11/2026.
+
 Essai fait au bornier d'Ond1, branchement provisoire, **sans liaison N-PE en
 aval**, réseau présent, SOC 96 %. Multimètre FNIRSI 2C53T, entre N entrée et
 N sortie :
@@ -477,5 +481,46 @@ Chronologie dans l'historique HA : SBU écrit à 18:02:29, *Discharge* lu à
 18:03:05 (Ond1) et 18:03:32 (Ond2) ; UTI écrit à 18:06:59, bypass lu à
 18:07:05 et 18:07:32. Ond2 étant lu environ 3 s avant Ond1 sur un cycle de
 30 s, **ces écarts ne mesurent pas un retard entre les deux onduleurs**.
+
+Aucun changement de configuration ESP.
+
+## 29/11/2026 — sur batterie, le neutre de sortie est à la terre
+
+Mesures de l'utilisateur, **PE des onduleurs raccordé à la terre de la
+maison** (il ne l'était pas le 21/11) :
+
+| Mode | L-N | L-PE | N-PE | N entrée – N sortie |
+|---|---|---|---|---|
+| UTI (bypass) | — | 230 V | 3 V | — |
+| SBU, réseau présent, sur batterie | 228 V | 228 V | 0 V (prise et sortie onduleur) | 3 V |
+
+Lecture :
+
+- **Le neutre de sortie reste séparé de celui du réseau** : les 3 V entre le
+  neutre du réseau et la terre, lus en UTI, se retrouvent en SBU entre les
+  deux neutres, et le neutre de sortie est à 0 V de la terre.
+- **Il est relié à la terre par un vrai lien, pas par des capacités** : une
+  sortie flottante donnerait environ 115 V / 115 V en haute impédance, ce
+  qui explique probablement les 110 V du 21/11.
+- **Origine probable : une liaison N-PE interne à l'onduleur**, fermée sur
+  batterie. La notice v1.0 n'en parle pas (elle demande seulement un
+  raccordement à la terre permanent) ; non confirmé par Growatt.
+- **En bypass, pas de liaison** (3 V) : le neutre du réseau n'est pas mis à
+  la terre en aval du compteur.
+
+Pas encore vérifié :
+
+- le déclenchement d'un 30 mA sur un défaut L-PE à une prise, sur batterie,
+  avec un testeur de différentiel (le bouton test ne passe pas par la
+  terre) ;
+- une vraie coupure EDF, entrée AC des onduleurs ouverte ;
+- Ond2 : deux liaisons en parallèle font deux points, la norme en demande un ;
+- les transitions : la liaison ne doit pas se fermer avant l'ouverture du
+  neutre.
+
+Conséquence : si la liaison interne se confirme, le conjoncteur externe
+prévu (iCT A9C20736) la doublerait, et le schéma de commande est à revoir
+avec l'électricien. La règle ne change pas : **ni SBU ni Pilotage avant que
+l'installation soit déclarée conforme par un électricien qualifié**.
 
 Aucun changement de configuration ESP.
