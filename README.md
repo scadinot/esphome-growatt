@@ -17,7 +17,7 @@ Ce dépôt est une copie versionnée. Les modifications partent du serveur.
 | Onduleur 1 | adresse Modbus 1, série `KHM8F3X0XD`, firmware 100.08 / DSP 101.07 depuis le 29/09/2026 (100.06 / 101.05 avant) |
 | Onduleur 2 | adresse Modbus 2, série `UYN8G3V04A`, firmware 100.08 / DSP 101.07 |
 | Liaison | RS485 9600 8N1, TX GPIO17 / RX GPIO16 |
-| Firmware ESP | ESPHome **2026.10.2** (build du 05/11/2026), migration `modbus_client` flashée le 09/11/2026 |
+| Firmware ESP | ESPHome **2026.11.2** (build du 06/12/2026), migration `modbus_client` flashée le 09/11/2026 |
 
 Jusqu'au 29/09/2026, les deux firmwares **différaient** — deux unités achetées
 ensemble, fabriquées à des dates différentes. Ils sont alignés depuis, sans
@@ -524,3 +524,21 @@ avec l'électricien. La règle ne change pas : **ni SBU ni Pilotage avant que
 l'installation soit déclarée conforme par un électricien qualifié**.
 
 Aucun changement de configuration ESP.
+
+## 01/12 et 06/12/2026 — ESPHome 2026.11.1 puis 2026.11.2
+
+Deux recompilations sans modification de configuration :
+
+- **01/12/2026** vers 10:27, ESPHome 2026.11.1. Flash non consigné sur le
+  moment, constaté le 06/12 par le `sw_version` de Home Assistant.
+- **06/12/2026** à 09:20, ESPHome 2026.11.2 (ESP-IDF 5.5.6), dépôt propre.
+  Aucun avertissement nouveau : il ne reste que celui du `/update` du
+  `web_server`, accepté le 30/09. Les deux onduleurs relus dans les
+  secondes qui suivent (tensions Ond1 et Ond2 mises à jour à 09:24), aucune
+  entité indisponible.
+
+Le premier `esphome_install` a expiré **après avoir compilé, sans flasher** :
+l'appareil était resté en 2026.11.1. Le second appel a repris la compilation
+(« Build configuration is up to date ») et flashé une seule fois. Avant de
+relancer, comparer le `sw_version` dans Home Assistant : sur un autre ESP le
+même jour, l'appel expiré avait bel et bien flashé.
