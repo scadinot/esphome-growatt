@@ -541,6 +541,11 @@ comparatif*, comme après tout redémarrage.
   (`set_use_write_mutiple`, `client_info`, `set_uart_selection`, etc.).
 - **Retour arrière moins anodin** : redescendre en 2026.11.x remet à zéro
   les préférences ESP32 de 8 octets ou moins.
+- **Scan comparatif du 17/12 à 14:37** (18 s) : 99 / 99 registres, sept
+  écarts, tous attendus — H23-H27 (série), H80 (code usine 13201 / 13202)
+  et H34 = 400 / 100 (limite de charge dynamique du BMS, 240 / 100 le
+  09/11). Aucun réglage ne diffère entre les onduleurs : même résultat
+  qu'au 09/11, la 2026.12.1 n'a rien changé côté Modbus.
 
 ## 01/12 au 16/12/2026 — ESPHome 2026.11.1, 2026.11.2 puis 2026.11.3
 
