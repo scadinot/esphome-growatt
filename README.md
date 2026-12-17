@@ -17,7 +17,7 @@ Ce dépôt est une copie versionnée. Les modifications partent du serveur.
 | Onduleur 1 | adresse Modbus 1, série `KHM8F3X0XD`, firmware 100.08 / DSP 101.07 depuis le 29/09/2026 (100.06 / 101.05 avant) |
 | Onduleur 2 | adresse Modbus 2, série `UYN8G3V04A`, firmware 100.08 / DSP 101.07 |
 | Liaison | RS485 9600 8N1, TX GPIO17 / RX GPIO16 |
-| Firmware ESP | ESPHome **2026.11.3** (build du 16/12/2026), migration `modbus_client` flashée le 09/11/2026 |
+| Firmware ESP | ESPHome **2026.12.1** (build du 17/12/2026, ESP-IDF 6.1.1), migration `modbus_client` flashée le 09/11/2026 |
 
 Jusqu'au 29/09/2026, les deux firmwares **différaient** — deux unités achetées
 ensemble, fabriquées à des dates différentes. Ils sont alignés depuis, sans
@@ -524,6 +524,23 @@ avec l'électricien. La règle ne change pas : **ni SBU ni Pilotage avant que
 l'installation soit déclarée conforme par un électricien qualifié**.
 
 Aucun changement de configuration ESP.
+
+## 17/12/2026 — ESPHome 2026.12.1 (ESP-IDF 6.1.1)
+
+Recompilé et flashé sans modification de configuration (dépôt propre),
+build de 08:07. La 2026.12 passe à l'ESP-IDF 6.1.1 et change les clés
+d'entité (Home Assistant 2026.9.0 minimum, sinon entités recréées) : relu à
+08:13, 131 entités, aucune indisponible ni recréée, batterie 53,43 V lue.
+Seuls les quatre capteurs du scan restent `unknown` jusqu'au prochain *Scan
+comparatif*, comme après tout redémarrage.
+
+- Aucun avertissement de configuration nouveau (relu par `esphome_compile`,
+  seul reste celui du `/update`). Les deux premiers `esphome_install` ont
+  expiré, ceux du compilateur C++ n'ont donc pas été lus.
+- Rien dans ce dépôt ne touche les changements cassants de la 2026.12
+  (`set_use_write_mutiple`, `client_info`, `set_uart_selection`, etc.).
+- **Retour arrière moins anodin** : redescendre en 2026.11.x remet à zéro
+  les préférences ESP32 de 8 octets ou moins.
 
 ## 01/12 au 16/12/2026 — ESPHome 2026.11.1, 2026.11.2 puis 2026.11.3
 
